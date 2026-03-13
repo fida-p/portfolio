@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fida P — UI/UX Case Studies</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f2ec;
+    --cream: #ede9e0;
+    --accent: #c84b31;
+    --accent2: #2d5fa6;
+    --accent3: #1a7a4c;
+    --muted: #7a756e;
+    --border: #d4cfc5;
+    --card: #ffffff;
+    --serif: 'DM Serif Display', serif;
+    --sans: 'DM Sans', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 5vw 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .site-header::after {
+    content: 'UI/UX';
+    font-family: var(--serif);
+    font-size: clamp(120px, 20vw, 260px);
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    line-height: 1;
+    pointer-events: none;
+    letter-spacing: -8px;
+  }
+
+  .header-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .header-name {
+    font-family: var(--serif);
+    font-size: clamp(42px, 7vw, 84px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 16px;
+  }
+
+  .header-name em {
+    font-style: italic;
+    color: #e8a87c;
+  }
+
+  .header-sub {
+    font-size: 15px;
+    color: #a09890;
+    max-width: 520px;
+    line-height: 1.6;
+  }
+
+  .header-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 32px;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 5px 12px;
+    border-radius: 2px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ── NAV ── */
+  .toc {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 5vw;
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+  }
+
+  .toc-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .toc a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  .toc a:hover { opacity: 1; }
+
+  /* ── MAIN ── */
+  main { max-width: 1100px; margin: 0 auto; padding: 0 5vw 100px; }
+
+  /* ── PROJECT BLOCK ── */
+  .project {
+    margin-top: 100px;
+    padding-top: 60px;
+    border-top: 2px solid var(--ink);
+  }
+
+  .project-index {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .project-title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 58px);
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 8px;
+  }
+
+  .project-tagline {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .project-accent-bar {
+    height: 3px;
+    width: 60px;
+    margin-bottom: 40px;
+    border-radius: 2px;
+  }
+
+  .accent-red  { background: var(--accent); }
+  .accent-blue { background: var(--accent2); }
+  .accent-green{ background: var(--accent3); }
+
+  /* ── GRID LAYOUT ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 32px;
+  }
+
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 768px) {
+    .two-col, .three-col { grid-template-columns: 1fr; }
+  }
+
+  /* ── SECTION CARD ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px;
+  }
+
+  .card-wide {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px;
+    margin-bottom: 32px;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .card h3 {
+    font-family: var(--serif);
+    font-size: 20px;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+
+  .card p, .card-wide p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #3a3530;
+  }
+
+  /* ── PERSONA ── */
+  .persona-card {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 4px;
+    padding: 32px;
+    margin-bottom: 32px;
+  }
+
+  .persona-name {
+    font-family: var(--serif);
+    font-size: 28px;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+  }
+
+  .persona-role {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #a09890;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .persona-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 600px) { .persona-grid { grid-template-columns: 1fr; } }
+
+  .persona-group h4 {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #a09890;
+    margin-bottom: 8px;
+  }
+
+  .persona-group ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .persona-group li {
+    font-size: 13px;
+    color: rgba(245,242,236,0.85);
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    line-height: 1.5;
+  }
+
+  /* ── USER FLOW ── */
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 32px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px 28px;
+    overflow-x: auto;
+  }
+
+  .flow-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 90px;
+  }
+
+  .flow-dot {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: white;
+  }
+
+  .flow-label {
+    font-size: 11px;
+    text-align: center;
+    color: var(--muted);
+    line-height: 1.3;
+    max-width: 80px;
+  }
+
+  .flow-arrow {
+    font-size: 18px;
+    color: var(--border);
+    margin: 0 4px;
+    padding-bottom: 18px;
+    flex-shrink: 0;
+  }
+
+  /* ── WIREFRAME ── */
+  .wireframe-block {
+    background: #f0ede6;
+    border: 1px dashed var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+
+  .wf-screen {
+    background: white;
+    border: 1px solid #d0cbc0;
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  .wf-screen-title {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .wf-bar {
+    height: 8px;
+    border-radius: 2px;
+    background: #e0dbd2;
+    margin-bottom: 8px;
+  }
+
+  .wf-bar.short { width: 45%; }
+  .wf-bar.med   { width: 70%; }
+  .wf-bar.full  { width: 100%; }
+  .wf-bar.dark  { background: #c0bab0; }
+  .wf-bar.accent-r  { background: rgba(200,75,49,0.3); }
+  .wf-bar.accent-b  { background: rgba(45,95,166,0.3); }
+  .wf-bar.accent-g  { background: rgba(26,122,76,0.3); }
+
+  .wf-box {
+    border: 1px solid #d0cbc0;
+    border-radius: 3px;
+    padding: 10px;
+    margin-bottom: 8px;
+  }
+
+  .wf-row { display: flex; gap: 8px; margin-bottom: 8px; }
+  .wf-col { flex: 1; }
+
+  .wf-circle {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: #e0dbd2;
+    flex-shrink: 0;
+  }
+
+  /* ── FEATURES ── */
+  .feature-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 600px) { .feature-list { grid-template-columns: 1fr; } }
+
+  .feature-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 18px 20px;
+  }
+
+  .feature-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .feature-icon.red   { background: rgba(200,75,49,0.1); }
+  .feature-icon.blue  { background: rgba(45,95,166,0.1); }
+  .feature-icon.green { background: rgba(26,122,76,0.1); }
+
+  .feature-text h4 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .feature-text p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── OUTCOME / LEARNINGS ── */
+  .outcome-strip {
+    border-radius: 4px;
+    padding: 32px;
+    margin-bottom: 32px;
+  }
+
+  .outcome-strip.red   { background: rgba(200,75,49,0.07);  border-left: 4px solid var(--accent); }
+  .outcome-strip.blue  { background: rgba(45,95,166,0.07);  border-left: 4px solid var(--accent2); }
+  .outcome-strip.green { background: rgba(26,122,76,0.07);  border-left: 4px solid var(--accent3); }
+
+  .outcome-strip h3 {
+    font-family: var(--serif);
+    font-size: 20px;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+  }
+  .outcome-strip p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #3a3530;
+  }
+
+  /* ── TOOLS ── */
+  .tools-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .tool-chip {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 6px 14px;
+    border-radius: 2px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    color: var(--ink);
+  }
+
+  /* ── LEARNINGS LIST ── */
+  .learnings {
+    list-style: none;
+    padding: 0;
+  }
+
+  .learnings li {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #3a3530;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .learnings li::before {
+    content: '→';
+    flex-shrink: 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: 60px 5vw 40px;
+  }
+
+  footer .footer-name {
+    font-family: var(--serif);
+    font-size: 36px;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+
+  footer p {
+    font-size: 13px;
+    color: #a09890;
+  }
+
+  footer .footer-note {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #5a5550;
+    margin-top: 36px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    border-left: 3px solid var(--border);
+    padding: 12px 24px;
+    margin: 24px 0;
+    font-family: var(--serif);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── STAT BOXES ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 600px) { .stats-row { grid-template-columns: 1fr; } }
+
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 40px;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* ── ANIMATION ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .project { animation: fadeUp 0.5s ease both; }
+  .project:nth-child(1) { animation-delay: 0.1s; }
+  .project:nth-child(2) { animation-delay: 0.2s; }
+  .project:nth-child(3) { animation-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-meta">UI/UX Case Studies — Behance Portfolio</div>
+  <h1 class="header-name">Fida P<br><em>Design & Dev</em></h1>
+  <p class="header-sub">B.Tech Computer Science Student · Kerala, India<br>Bridging the gap between clean code and thoughtful user experience.</p>
+  <br>
+  <a href="FIDA P_RESUME.pdf" download style="
+        display:inline-block;
+        margin-top:20px;
+        padding:10px 18px;
+        background:#e8a87c;
+        color:black;
+        text-decoration:none;
+        border-radius:4px;
+        font-weight:500;">
+        Download Resume
+  </a>
+  <div class="header-tags">
+    <span class="tag">Figma</span>
+    <span class="tag">Android Studio</span>
+    <span class="tag">HTML / CSS / JS</span>
+    <span class="tag">Cyber Forensics</span>
+    <span class="tag">UX Research</span>
+    <span class="tag">UI Design</span>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="toc">
+  <span class="toc-label">Projects</span>
+  <a href="#project1">01 — Finance Tracker</a>
+  <a href="#project2">02 — Frontend Web</a>
+  <a href="#project3">03 — Windows Forensics</a>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════════════ PROJECT 1 ═══ -->
+<section class="project" id="project1">
+
+  <div class="project-index">Case Study — 01 / 03</div>
+  <h2 class="project-title">FinFlow<br>Finance Tracker</h2>
+  <p class="project-tagline">Android Application · Personal Finance · Usability-First Design</p>
+  <div class="project-accent-bar accent-red"></div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-num" style="color:var(--accent)">3</div>
+      <div class="stat-label">Core Modules<br>Income · Expense · Budget</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" style="color:var(--accent)">5+</div>
+      <div class="stat-label">Screen Flows<br>Designed in Figma</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" style="color:var(--accent)">100%</div>
+      <div class="stat-label">Native Android<br>Built in Android Studio</div>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <div class="card-wide">
+    <div class="section-label">Problem Statement</div>
+    <h3 style="font-family:var(--serif);font-size:22px;margin-bottom:12px;letter-spacing:-0.5px;">Most people don't track their money — not because they don't want to, but because existing apps overwhelm them.</h3>
+    <p>Young adults in India, particularly students and early-career professionals, struggle with personal finance awareness. Popular apps like Money Manager or YNAB are feature-rich but cognitively heavy. The challenge was to design a lightweight Android app that removes friction from the act of recording income and expenses — making it as effortless as sending a WhatsApp message.</p>
+  </div>
+
+  <!-- RESEARCH -->
+  <div class="two-col">
+    <div class="card">
+      <div class="section-label">User Research</div>
+      <h3>Key Insights</h3>
+      <p>Informal interviews with 8 college students and 4 working professionals in Kerala revealed three recurring pain points: they found it embarrassing to not know where their money went, they abandoned apps after 2–3 days due to complex onboarding, and they had no mental model for "budget vs actual" until month-end. The primary goal shifted from feature-completeness to <strong>daily habit formation</strong> through extreme simplicity.</p>
+    </div>
+    <div class="card">
+      <div class="section-label">Design Principles</div>
+      <h3>North Stars</h3>
+      <p>Three non-negotiable principles guided every decision:</p>
+      <br/>
+      <p><strong>Speed First</strong> — Add an entry in under 10 seconds.<br><br>
+         <strong>Visual Clarity</strong> — One glance should tell you where you stand.<br><br>
+         <strong>Zero Learning Curve</strong> — No tutorials. The UI teaches itself.</p>
+    </div>
+  </div>
+
+  <!-- PERSONA -->
+  <div class="persona-card">
+    <div class="section-label" style="color:#a09890;margin-bottom:16px;">User Persona</div>
+    <div class="persona-name">Arjun Nair</div>
+    <div class="persona-role">22 · B.Tech Final Year · Thiruvananthapuram</div>
+    <p style="font-size:14px;color:rgba(245,242,236,0.75);max-width:560px;line-height:1.65;">"I get my scholarship stipend and it disappears by mid-month. I have no idea where it goes. I've tried Excel and two apps — I give up after a week."</p>
+    <div class="persona-grid">
+      <div class="persona-group">
+        <h4>Goals</h4>
+        <ul>
+          <li>Know remaining balance instantly</li>
+          <li>Stick to a monthly food budget</li>
+          <li>Save ₹2,000/month for a laptop</li>
+          <li>Avoid overspending on weekends</li>
+        </ul>
+      </div>
+      <div class="persona-group">
+        <h4>Frustrations</h4>
+        <ul>
+          <li>Complicated UIs with too many fields</li>
+          <li>No quick-add shortcut</li>
+          <li>Charts that don't make sense</li>
+          <li>Forgetting to log entries</li>
+        </ul>
+      </div>
+      <div class="persona-group">
+        <h4>Behaviours</h4>
+        <ul>
+          <li>Checks phone 40+ times a day</li>
+          <li>Pays via UPI almost exclusively</li>
+          <li>Buys food, transport, stationery</li>
+          <li>Uses dark mode on all apps</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- USER FLOW -->
+  <div class="card-wide">
+    <div class="section-label">User Flow — Add Expense</div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-dot" style="background:var(--accent)">1</div>
+        <div class="flow-label">Open App / Dashboard</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#b8432b">2</div>
+        <div class="flow-label">Tap FAB "+" Button</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#a03a24">3</div>
+        <div class="flow-label">Select Type: Expense</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#8a301c">4</div>
+        <div class="flow-label">Enter Amount & Category</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#742716">5</div>
+        <div class="flow-label">Add Note (Optional)</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#5a1e0e">6</div>
+        <div class="flow-label">Save → Dashboard Updated</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="card-wide">
+  <div class="section-label">App Screens</div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px;">
+
+    <div>
+      <img src="FUNDMATE-LOGIN.png" style="width:100%;border-radius:8px;border:1px solid #ddd;">
+      <p style="text-align:center;margin-top:8px;font-size:13px;">Splash Screen</p>
+    </div>
+
+    <div>
+      <img src="FUNDMATE-HOME.png" style="width:100%;border-radius:8px;border:1px solid #ddd;">
+      <p style="text-align:center;margin-top:8px;font-size:13px;">Create Account Screen</p>
+    </div>
+
+    <div>
+      <img src="FUNDMATE-DASHBOARD.png" style="width:100%;border-radius:8px;border:1px solid #ddd;">
+      <p style="text-align:center;margin-top:8px;font-size:13px;">Finance Dashboard</p>
+    </div>
+    
+
+  </div>
+</div>
+
+
+  <!-- WIREFRAMES -->
+  <div class="card-wide">
+    <div class="section-label">Wireframes</div>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:24px;">Low-fidelity wireframes explored three key screens before moving to high-fidelity design in Figma.</p>
+    <div class="wireframe-block">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;">
+
+        <!-- Screen 1 -->
+        <div class="wf-screen">
+          <div class="wf-screen-title">Dashboard</div>
+          <div class="wf-bar dark full" style="height:14px;border-radius:3px;margin-bottom:10px;"></div>
+          <div class="wf-bar accent-r full" style="height:60px;border-radius:4px;margin-bottom:10px;"></div>
+          <div class="wf-row">
+            <div class="wf-col"><div class="wf-box"><div class="wf-bar short dark"></div><div class="wf-bar med"></div></div></div>
+            <div class="wf-col"><div class="wf-box"><div class="wf-bar short dark"></div><div class="wf-bar med"></div></div></div>
+          </div>
+          <div class="wf-bar full" style="height:6px;"></div>
+          <div class="wf-bar full" style="height:6px;"></div>
+          <div class="wf-bar med" style="height:6px;"></div>
+        </div>
+
+        <!-- Screen 2 -->
+        <div class="wf-screen">
+          <div class="wf-screen-title">Add Entry Modal</div>
+          <div class="wf-row" style="justify-content:center;margin-bottom:12px;">
+            <div class="wf-bar short dark" style="height:10px;width:60px;"></div>
+          </div>
+          <div class="wf-box" style="text-align:center;height:44px;"></div>
+          <div style="display:flex;gap:6px;margin:8px 0;">
+            <div class="wf-box" style="flex:1;height:28px;background:rgba(200,75,49,0.15);"></div>
+            <div class="wf-box" style="flex:1;height:28px;"></div>
+          </div>
+          <div class="wf-box" style="height:32px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;">
+            <div style="background:#e8e4da;border-radius:2px;"></div>
+            <div style="background:#e8e4da;border-radius:2px;"></div>
+            <div style="background:#e8e4da;border-radius:2px;"></div>
+          </div>
+          <div class="wf-bar accent-r full" style="height:36px;border-radius:4px;margin-top:10px;"></div>
+        </div>
+
+        <!-- Screen 3 -->
+        <div class="wf-screen">
+          <div class="wf-screen-title">Budget Overview</div>
+          <div class="wf-bar dark med" style="height:10px;margin-bottom:14px;"></div>
+          <div style="margin-bottom:10px;">
+            <div class="wf-bar short" style="height:6px;margin-bottom:4px;"></div>
+            <div style="background:#e8e4da;height:10px;border-radius:10px;margin-bottom:3px;overflow:hidden;"><div style="width:65%;height:100%;background:rgba(200,75,49,0.4);border-radius:10px;"></div></div>
+          </div>
+          <div style="margin-bottom:10px;">
+            <div class="wf-bar short" style="height:6px;margin-bottom:4px;"></div>
+            <div style="background:#e8e4da;height:10px;border-radius:10px;margin-bottom:3px;overflow:hidden;"><div style="width:30%;height:100%;background:rgba(200,75,49,0.4);border-radius:10px;"></div></div>
+          </div>
+          <div style="margin-bottom:10px;">
+            <div class="wf-bar short" style="height:6px;margin-bottom:4px;"></div>
+            <div style="background:#e8e4da;height:10px;border-radius:10px;overflow:hidden;"><div style="width:80%;height:100%;background:rgba(200,75,49,0.6);border-radius:10px;"></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- UI APPROACH -->
+  <div class="two-col">
+    <div class="card">
+      <div class="section-label">UI Design Approach</div>
+      <h3>Material You + Financial Calm</h3>
+      <p>The visual design follows Material 3 guidelines adapted for financial contexts. A dark, deep teal background communicates stability and trust, while a high-contrast accent (coral/amber) is used exclusively for calls-to-action. Typography uses a rounded sans-serif for numbers to keep figures readable at a glance. Negative space was generous — no card was allowed to feel crowded.</p>
+    </div>
+    <div class="card">
+      <div class="section-label">Color & Typography</div>
+      <h3>Visual Language</h3>
+      <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+        <div style="width:40px;height:40px;border-radius:4px;background:#1a1f2e;border:1px solid var(--border);"></div>
+        <div style="width:40px;height:40px;border-radius:4px;background:#e8734a;"></div>
+        <div style="width:40px;height:40px;border-radius:4px;background:#4caf7d;"></div>
+        <div style="width:40px;height:40px;border-radius:4px;background:#e35050;"></div>
+        <div style="width:40px;height:40px;border-radius:4px;background:#f0ede6;border:1px solid var(--border);"></div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);">Deep navy base · Coral CTA · Green for income · Red for over-budget alerts · Off-white surfaces. All text meets AA contrast standards.</p>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="section-label" style="margin-bottom:16px;">Key Features</div>
+  <div class="feature-list">
+    <div class="feature-item">
+      <div class="feature-icon red">💰</div>
+      <div class="feature-text">
+        <h4>Quick-Add FAB</h4>
+        <p>A floating action button allows entry logging in under 10 seconds — amount, category, done.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon red">📊</div>
+      <div class="feature-text">
+        <h4>Visual Budget Bars</h4>
+        <p>Category-wise progress bars turn green → amber → red as spending approaches limits.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon red">📅</div>
+      <div class="feature-text">
+        <h4>Monthly Summary</h4>
+        <p>Clean dashboard showing total income, total expense, and net balance at a single glance.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon red">🏷️</div>
+      <div class="feature-text">
+        <h4>Custom Categories</h4>
+        <p>Pre-built categories (Food, Transport, Bills) with the ability to add personal ones.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOLS -->
+  <div class="card-wide" style="margin-bottom:32px;">
+    <div class="section-label">Tools Used</div>
+    <div class="tools-row">
+      <span class="tool-chip">Android Studio</span>
+      <span class="tool-chip">Java / Kotlin</span>
+      <span class="tool-chip">SQLite</span>
+      <span class="tool-chip">Figma (UI Design)</span>
+      <span class="tool-chip">Material 3 Components</span>
+    </div>
+  </div>
+
+  <!-- OUTCOME -->
+  <div class="outcome-strip red">
+    <h3>Final Outcome</h3>
+    <p>The app successfully delivered a minimal, fast-entry finance tracker. The onboarding experience was reduced to a single screen. Testing with 5 users showed all could add their first entry within 15 seconds without any instruction. Budget visualisation made it immediately clear when categories were near their limits, encouraging more mindful spending behaviour.</p>
+  </div>
+
+  <!-- LEARNINGS -->
+  <div class="card-wide">
+    <div class="section-label">What I Learned</div>
+    <ul class="learnings">
+      <li>Designing for speed means removing every optional field from the primary flow — add friction only when it's genuinely needed.</li>
+      <li>Financial data needs strong colour semantics (red = danger, green = healthy). Deviating from convention causes user confusion.</li>
+      <li>Android's back-stack behaviour must be considered during user flow design — not just at the screen level.</li>
+      <li>SQLite schema decisions made early have cascading effects on query complexity later. Plan data models before building UI.</li>
+    </ul>
+  </div>
+
+</section>
+
+
+<!-- ═══════════════════════════════════════ PROJECT 2 ═══ -->
+<section class="project" id="project2">
+
+  <div class="project-index">Case Study — 02 / 03</div>
+  <h2 class="project-title">Responsive<br>Web Project</h2>
+  <p class="project-tagline">Frontend Development · HTML · CSS · JavaScript · Mobile-First</p>
+  <div class="project-accent-bar accent-blue"></div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-num" style="color:var(--accent2)">100%</div>
+      <div class="stat-label">Responsive<br>All screen sizes</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" style="color:var(--accent2)">0</div>
+      <div class="stat-label">External Frameworks<br>Vanilla HTML/CSS/JS</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" style="color:var(--accent2)">A11Y</div>
+      <div class="stat-label">Accessibility<br>Semantic HTML throughout</div>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <div class="card-wide">
+    <div class="section-label">Problem Statement</div>
+    <h3 style="font-family:var(--serif);font-size:22px;margin-bottom:12px;letter-spacing:-0.5px;">A modern web presence should work beautifully on any device — without relying on a framework to do the heavy lifting.</h3>
+    <p>The goal of this project was to demonstrate foundational frontend craftsmanship: building a fully responsive, visually polished website entirely in vanilla HTML, CSS, and JavaScript. No Bootstrap. No React. Just a deep understanding of CSS Flexbox, Grid, media queries, and progressive enhancement — proving that handcrafted code can rival framework-based solutions.</p>
+  </div>
+
+  <!-- RESEARCH -->
+  <div class="two-col">
+    <div class="card">
+      <div class="section-label">User Research</div>
+      <h3>Target Audience Analysis</h3>
+      <p>Research focused on how users navigate content-heavy websites on mobile devices. Key findings: 67% of Indian internet users access the web primarily via smartphone; users abandon pages that take longer than 3 seconds to load; and horizontal scrolling is the number one reported frustration on mobile. These findings directly shaped layout priorities: mobile-first CSS, no horizontal overflow, and zero reliance on heavy asset libraries.</p>
+    </div>
+    <div class="card">
+      <div class="section-label">Competitive Analysis</div>
+      <h3>Benchmark Findings</h3>
+      <p>Reviewed five student portfolio and personal project websites. Common failures included: fixed widths that broke on small screens, poor contrast ratios on hero sections, lack of focus states for keyboard navigation, and fonts that rendered poorly at small sizes. These became the explicit anti-goals for this project's design system.</p>
+    </div>
+  </div>
+
+  <!-- PERSONA -->
+  <div class="persona-card" style="background: #1a2540;">
+    <div class="section-label" style="color:#a09890;margin-bottom:16px;">User Persona</div>
+    <div class="persona-name">Meera Krishnan</div>
+    <div class="persona-role">35 · HR Manager · Views candidate portfolios on a 6" Android phone</div>
+    <p style="font-size:14px;color:rgba(245,242,236,0.75);max-width:560px;line-height:1.65;">"I look at a lot of portfolio sites during commute. If I have to zoom in, scroll sideways, or wait for things to load, I move on immediately."</p>
+    <div class="persona-grid">
+      <div class="persona-group">
+        <h4>Goals</h4>
+        <ul>
+          <li>Assess candidate's work quickly</li>
+          <li>Read project descriptions easily</li>
+          <li>Navigate between sections fast</li>
+          <li>Contact the candidate directly</li>
+        </ul>
+      </div>
+      <div class="persona-group">
+        <h4>Frustrations</h4>
+        <ul>
+          <li>Non-mobile-friendly layouts</li>
+          <li>Tiny unreadable text on mobile</li>
+          <li>Slow loading pages</li>
+          <li>Buried contact information</li>
+        </ul>
+      </div>
+      <div class="persona-group">
+        <h4>Context</h4>
+        <ul>
+          <li>Reviews portfolios on commute</li>
+          <li>Uses Chrome on Android</li>
+          <li>Poor network connectivity often</li>
+          <li>Short attention span: 30–90s</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- USER FLOW -->
+  <div class="card-wide">
+    <div class="section-label">User Flow — Visitor Journey</div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-dot" style="background:var(--accent2)">1</div>
+        <div class="flow-label">Land on Hero Section</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#2653a0">2</div>
+        <div class="flow-label">Read Headline & CTA</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#1e4890">3</div>
+        <div class="flow-label">Scroll to Features / About</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#183d80">4</div>
+        <div class="flow-label">Browse Project Cards / Gallery</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#123370">5</div>
+        <div class="flow-label">Reach Contact Section</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#0c2860">6</div>
+        <div class="flow-label">Submit Form or Copy Link</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WIREFRAMES -->
+  <div class="card-wide">
+    <div class="section-label">Wireframes — Responsive Layouts</div>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:24px;">Wireframes were drawn for three breakpoints: desktop (1200px), tablet (768px), and mobile (375px).</p>
+    <div class="wireframe-block">
+      <div style="display:grid;grid-template-columns:2fr 1fr 0.6fr;gap:20px;align-items:start;">
+
+        <!-- Desktop -->
+        <div class="wf-screen">
+          <div class="wf-screen-title">Desktop — 1200px</div>
+          <div class="wf-bar dark full" style="height:28px;border-radius:3px;margin-bottom:14px;"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+            <div>
+              <div class="wf-bar dark full" style="height:16px;margin-bottom:6px;"></div>
+              <div class="wf-bar med" style="height:10px;margin-bottom:4px;"></div>
+              <div class="wf-bar full" style="height:10px;margin-bottom:4px;"></div>
+              <div class="wf-bar short" style="height:10px;margin-bottom:14px;"></div>
+              <div class="wf-bar accent-b" style="height:32px;width:120px;border-radius:3px;"></div>
+            </div>
+            <div class="wf-box" style="height:120px;background:#e8e4da;"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <div class="wf-box" style="height:60px;"></div>
+            <div class="wf-box" style="height:60px;"></div>
+            <div class="wf-box" style="height:60px;"></div>
+          </div>
+        </div>
+
+        <!-- Tablet -->
+        <div class="wf-screen">
+          <div class="wf-screen-title">Tablet — 768px</div>
+          <div class="wf-bar dark full" style="height:22px;border-radius:3px;margin-bottom:10px;"></div>
+          <div class="wf-box" style="height:80px;background:#e8e4da;margin-bottom:8px;"></div>
+          <div class="wf-bar dark med" style="height:12px;margin-bottom:4px;"></div>
+          <div class="wf-bar full" style="height:8px;margin-bottom:4px;"></div>
+          <div class="wf-bar med" style="height:8px;margin-bottom:10px;"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <div class="wf-box" style="height:50px;"></div>
+            <div class="wf-box" style="height:50px;"></div>
+          </div>
+        </div>
+
+        <!-- Mobile -->
+        <div class="wf-screen">
+          <div class="wf-screen-title">Mobile — 375px</div>
+          <div class="wf-bar dark full" style="height:18px;border-radius:3px;margin-bottom:8px;"></div>
+          <div class="wf-box" style="height:60px;background:#e8e4da;margin-bottom:6px;"></div>
+          <div class="wf-bar dark full" style="height:10px;margin-bottom:4px;"></div>
+          <div class="wf-bar full" style="height:7px;margin-bottom:4px;"></div>
+          <div class="wf-bar med" style="height:7px;margin-bottom:8px;"></div>
+          <div class="wf-bar accent-b full" style="height:28px;border-radius:3px;margin-bottom:8px;"></div>
+          <div class="wf-box" style="height:50px;margin-bottom:6px;"></div>
+          <div class="wf-box" style="height:50px;"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  
+  <!-- LUXE E-Commerce Screens -->
+<div class="card-wide">
+
+  <div class="section-label">LUXE E-Commerce Website</div>
+
+  <p style="margin-bottom:20px;">
+  LUXE is a responsive e-commerce interface built using HTML, CSS, and JavaScript.
+  The project focuses on clean layout, product visibility, and intuitive navigation
+  to create a modern online shopping experience.
+  </p>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px;">
+
+    <div>
+      <img src="HOME.png" style="width:100%;border-radius:8px;border:1px solid #ddd;">
+      <p style="text-align:center;margin-top:8px;font-size:13px;">Homepage – Hero Section</p>
+    </div>
+
+    <div>
+      <img src="CATEGORY.png" style="width:100%;border-radius:8px;border:1px solid #ddd;">
+      <p style="text-align:center;margin-top:8px;font-size:13px;">Shop by Category</p>
+    </div>
+
+    <div>
+      <img src="CONTACT.png" style="width:100%;border-radius:8px;border:1px solid #ddd;">
+      <p style="text-align:center;margin-top:8px;font-size:13px;">Contact Page</p>
+    </div>
+
+  </div>
+
+</div>
+
+  <!-- UI APPROACH -->
+  <div class="two-col">
+    <div class="card">
+      <div class="section-label">UI Design Approach</div>
+      <h3>Editorial Minimalism</h3>
+      <p>The visual direction was clean and editorial — inspired by design agency portfolios that use generous whitespace, strong typographic hierarchy, and selective use of accent colour. A light base palette was chosen to communicate professionalism. CSS Custom Properties were used throughout to maintain a consistent design token system, making the UI maintainable and easy to theme.</p>
+    </div>
+    <div class="card">
+      <div class="section-label">Technical Highlights</div>
+      <h3>CSS-First Strategy</h3>
+      <p>JavaScript was used only for interactions that CSS alone cannot handle: sticky navigation highlighting, smooth scroll behaviour, and form validation feedback. All layout — including complex card grids and the navigation — was achieved with CSS Grid and Flexbox. No layout library was used. This demonstrates a deep understanding of native browser capabilities.</p>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="section-label" style="margin-bottom:16px;">Key Features</div>
+  <div class="feature-list">
+    <div class="feature-item">
+      <div class="feature-icon blue">📱</div>
+      <div class="feature-text">
+        <h4>Mobile-First CSS</h4>
+        <p>All styles written for 375px base, then progressively enhanced for larger screens using min-width breakpoints.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon blue">🧭</div>
+      <div class="feature-text">
+        <h4>Sticky Navigation</h4>
+        <p>JS-powered nav highlights active section on scroll, giving users persistent orientation context.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon blue">🎨</div>
+      <div class="feature-text">
+        <h4>CSS Custom Properties</h4>
+        <p>Full design token system with variables for colours, spacing, and type scale — enabling rapid theming.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon blue">⚡</div>
+      <div class="feature-text">
+        <h4>Performance-First Build</h4>
+        <p>No external CSS frameworks, minimal JS, optimised images. Designed to load fast on 4G connections.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOLS -->
+  <div class="card-wide" style="margin-bottom:32px;">
+    <div class="section-label">Tools Used</div>
+    <div class="tools-row">
+      <span class="tool-chip">HTML5</span>
+      <span class="tool-chip">CSS3 / Grid / Flexbox</span>
+      <span class="tool-chip">Vanilla JavaScript</span>
+      <span class="tool-chip">Figma (Wireframes)</span>
+      <span class="tool-chip">VS Code</span>
+      <span class="tool-chip">Chrome DevTools</span>
+    </div>
+  </div>
+
+  <!-- OUTCOME -->
+  <div class="outcome-strip blue">
+    <h3>Final Outcome</h3>
+    <p>The website rendered correctly across all tested screen sizes from 320px to 1920px. The layout reflows gracefully — a 3-column card grid collapses to 2 columns on tablet and a single column on mobile. Navigation becomes a hamburger menu below 768px. The project demonstrated that discipline and knowledge of native web standards can achieve production-quality results without framework dependency.</p>
+  </div>
+
+  <!-- LEARNINGS -->
+  <div class="card-wide">
+    <div class="section-label">What I Learned</div>
+    <ul class="learnings">
+      <li>CSS Grid and Flexbox are powerful enough for virtually any layout pattern — learning them deeply is more valuable than learning a UI library shortcut.</li>
+      <li>Mobile-first thinking forces better prioritisation: you must decide what truly matters before adding complexity for larger screens.</li>
+      <li>Semantic HTML is not just an accessibility concern — it improves SEO, reduces CSS complexity, and makes code far more readable for future collaborators.</li>
+      <li>Testing in browser DevTools device mode is not a substitute for testing on a real device — text sizes and tap target sizes feel very different on physical hardware.</li>
+    </ul>
+  </div>
+
+</section>
+
+
+<!-- ═══════════════════════════════════════ PROJECT 3 ═══ -->
+<section class="project" id="project3">
+
+  <div class="project-index">Case Study — 03 / 03</div>
+  <h2 class="project-title">Windows<br>Digital Forensics</h2>
+  <p class="project-tagline">Cyber Forensics Internship · Kerala Police Academy · Evidence Investigation</p>
+  <div class="project-accent-bar accent-green"></div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-num" style="color:var(--accent3)">5+</div>
+      <div class="stat-label">Artifact Types<br>Investigated</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" style="color:var(--accent3)">KPA</div>
+      <div class="stat-label">Kerala Police<br>Academy Internship</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" style="color:var(--accent3)">Real</div>
+      <div class="stat-label">Case-Based<br>Investigation Context</div>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <div class="card-wide">
+    <div class="section-label">Project Context</div>
+    <h3 style="font-family:var(--serif);font-size:22px;margin-bottom:12px;letter-spacing:-0.5px;">Digital evidence is invisible to the untrained eye — forensic investigation makes the invisible visible.</h3>
+    <p>This case study documents the investigative methodology, tools, and insights from a Cyber Forensics Internship conducted at Kerala Police Academy. The focus was Windows digital forensics: the systematic recovery, analysis, and documentation of digital artifacts left behind on Windows operating systems. The work encompassed file system analysis, registry investigation, browser artefacts, and event log examination — all applied in a controlled, supervised environment.</p>
+
+    <div class="pull-quote">"Every user action on a Windows machine leaves a trace. The forensic investigator's job is to read what the system remembers — even after the user has forgotten."</div>
+  </div>
+
+  <!-- RESEARCH / METHODOLOGY -->
+  <div class="two-col">
+    <div class="card">
+      <div class="section-label">Investigation Scope</div>
+      <h3>What Was Examined</h3>
+      <p>The investigation focused on five primary Windows artifact categories: <strong>Registry Hives</strong> (user activity, software installations, USB device history), <strong>Event Logs</strong> (logon/logoff events, system changes), <strong>Browser Artefacts</strong> (Chrome/Edge history, downloads, cached data), <strong>File System Metadata</strong> (timestamps: Created/Modified/Accessed), and <strong>Prefetch Files</strong> (evidence of program execution). Each category required distinct tools and analysis techniques.</p>
+    </div>
+    <div class="card">
+      <div class="section-label">Legal & Ethical Framework</div>
+      <h3>Chain of Custody</h3>
+      <p>A critical learning from the internship was that forensic value is inseparable from procedural rigour. Any investigation must document: <strong>acquisition method</strong> (how the image was captured), <strong>hash verification</strong> (MD5/SHA-256 to prove evidence integrity), <strong>chain of custody</strong> (who handled the evidence and when), and <strong>tool validation</strong> (using court-accepted software). Evidence improperly collected is evidence that cannot be used.</p>
+    </div>
+  </div>
+
+  <!-- PERSONA (Investigator Persona) -->
+  <div class="persona-card" style="background:#0d1f17;">
+    <div class="section-label" style="color:#a09890;margin-bottom:16px;">Investigator Persona</div>
+    <div class="persona-name">SI Rajan Pillai</div>
+    <div class="persona-role">Sub-Inspector · Cyber Crime Division · Kerala Police</div>
+    <p style="font-size:14px;color:rgba(245,242,236,0.75);max-width:560px;line-height:1.65;">"I need to find out if a suspect accessed specific files before a corporate data breach. I have 48 hours before the case goes to the prosecutor. I need evidence that holds up in court."</p>
+    <div class="persona-grid">
+      <div class="persona-group">
+        <h4>Investigation Goals</h4>
+        <ul>
+          <li>Timeline of user activity</li>
+          <li>Evidence of file access/deletion</li>
+          <li>USB device connection history</li>
+          <li>Browser search history recovery</li>
+        </ul>
+      </div>
+      <div class="persona-group">
+        <h4>Constraints</h4>
+        <ul>
+          <li>Evidence must be admissible</li>
+          <li>Cannot modify original media</li>
+          <li>Time-pressured investigation</li>
+          <li>Must document every action</li>
+        </ul>
+      </div>
+      <div class="persona-group">
+        <h4>Tools Required</h4>
+        <ul>
+          <li>Autopsy / FTK Imager</li>
+          <li>Registry Viewer / RegRipper</li>
+          <li>Event Log Explorer</li>
+          <li>Wireshark (network logs)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVESTIGATION FLOW -->
+  <div class="card-wide">
+    <div class="section-label">Investigation Workflow — Forensic Process</div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-dot" style="background:var(--accent3)">1</div>
+        <div class="flow-label">Scene Assessment & Documentation</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#177045">2</div>
+        <div class="flow-label">Bit-Stream Image Acquisition</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#11613c">3</div>
+        <div class="flow-label">Hash Verification (MD5 / SHA-256)</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#0c5232">4</div>
+        <div class="flow-label">Artifact Analysis on Forensic Copy</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#074329">5</div>
+        <div class="flow-label">Timeline Reconstruction</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-dot" style="background:#033520">6</div>
+        <div class="flow-label">Report Compilation & Presentation</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="card-wide">
+
+<div class="section-label">Forensic Investigation Evidence</div>
+
+<p style="margin-bottom:20px;">
+The investigation involved multiple stages including disk imaging, artifact extraction,
+and reconstruction of user activity. A forensic image of the system was first acquired
+using FTK Imager to ensure the integrity of the original evidence. Hash verification
+using SHA-256 confirmed that the acquired image was identical to the original source.
+The disk image was then analysed using Autopsy to identify installed programs, browser
+activity, downloaded files, and other forensic artifacts. These artifacts were correlated
+to reconstruct a detailed timeline of system activity.
+</p>
+
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px;">
+
+<div>
+<img src="excel_log.png" style="width:100%;border-radius:8px;border:1px solid #ddd;">
+<p style="text-align:center;margin-top:8px;font-size:13px;">
+System Activity Timeline Reconstruction
+</p>
+</div>
+
+<div>
+<img src="HASH.jpg" style="width:100%;border-radius:8px;border:1px solid #ddd;">
+<p style="text-align:center;margin-top:8px;font-size:13px;">
+Disk Imaging & SHA-256 Hash Verification
+</p>
+</div>
+
+<div>
+<img src="AUTOPSY.png" style="width:100%;border-radius:8px;border:1px solid #ddd;">
+<p style="text-align:center;margin-top:8px;font-size:13px;">
+Artifact Analysis using Autopsy
+</p>
+</div>
+
+</div>
+
+</div>
+
+  <!-- ARTIFACT ANALYSIS BREAKDOWN -->
+  <div class="card-wide">
+    <div class="section-label">Key Artifacts Investigated</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+
+      <div style="border:1px solid var(--border);border-radius:4px;padding:20px;">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent3);margin-bottom:8px;">Windows Registry</div>
+        <p style="font-size:13px;line-height:1.7;color:#3a3530;">The registry hives — particularly NTUSER.DAT, SOFTWARE, and SYSTEM — reveal installed software timelines, recently accessed files (RecentDocs), USB devices ever connected (USBSTOR), and user shell activity. Analysis was performed on a forensic copy using RegRipper for automated artifact extraction.</p>
+      </div>
+
+      <div style="border:1px solid var(--border);border-radius:4px;padding:20px;">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent3);margin-bottom:8px;">Windows Event Logs</div>
+        <p style="font-size:13px;line-height:1.7;color:#3a3530;">Event IDs 4624 (successful logon), 4625 (failed logon), 4634 (logoff), and 7045 (new service installed) were key indicators in timeline analysis. Event logs provided concrete timestamps for user activity, critical for establishing alibi or evidence of presence at a specific time.</p>
+      </div>
+
+      <div style="border:1px solid var(--border);border-radius:4px;padding:20px;">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent3);margin-bottom:8px;">Browser Artefacts</div>
+        <p style="font-size:13px;line-height:1.7;color:#3a3530;">Chrome and Edge store history, downloads, and form data in SQLite databases within the user profile directory. These databases, even after user deletion, often retain records in unallocated SQLite pages recoverable with tools like DB Browser. Web searches made before an incident can establish intent.</p>
+      </div>
+
+      <div style="border:1px solid var(--border);border-radius:4px;padding:20px;">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent3);margin-bottom:8px;">Prefetch & LNK Files</div>
+        <p style="font-size:13px;line-height:1.7;color:#3a3530;">Windows Prefetch files log the last 8 execution times of every application, providing evidence of program use even after deletion. LNK (shortcut) files store metadata about the target file including its original path, MAC timestamps, and volume serial number — critical for proving file access.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FEATURES = KEY FINDINGS FRAMEWORK -->
+  <div class="section-label" style="margin-bottom:16px;">Core Forensic Skills Developed</div>
+  <div class="feature-list">
+    <div class="feature-item">
+      <div class="feature-icon green">🔍</div>
+      <div class="feature-text">
+        <h4>Disk Imaging</h4>
+        <p>Acquired forensic bit-stream copies using FTK Imager; verified integrity with hash comparison.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon green">🗂️</div>
+      <div class="feature-text">
+        <h4>Registry Analysis</h4>
+        <p>Parsed Windows Registry hives to reconstruct user activity, USB history, and program usage.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon green">📋</div>
+      <div class="feature-text">
+        <h4>Timeline Reconstruction</h4>
+        <p>Cross-referenced timestamps from multiple artifact sources to build a coherent activity timeline.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon green">📄</div>
+      <div class="feature-text">
+        <h4>Forensic Reporting</h4>
+        <p>Documented findings in a structured report format suitable for legal and investigative use.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOLS -->
+  <div class="card-wide" style="margin-bottom:32px;">
+    <div class="section-label">Tools Used</div>
+    <div class="tools-row">
+      <span class="tool-chip">Autopsy</span>
+      <span class="tool-chip">FTK Imager</span>
+      <span class="tool-chip">RegRipper</span>
+      <span class="tool-chip">Event Log Explorer</span>
+      <span class="tool-chip">DB Browser for SQLite</span>
+      <span class="tool-chip">Wireshark</span>
+      <span class="tool-chip">Windows CMD / PowerShell</span>
+    </div>
+  </div>
+
+  <!-- OUTCOME -->
+  <div class="outcome-strip green">
+    <h3>Final Outcome</h3>
+    <p>The internship resulted in a comprehensive understanding of Windows forensic artifact locations, investigative methodology, and legal documentation standards. A full investigation report was compiled covering artifact types, analysis steps, and findings — structured to meet the documentation standards of the Kerala Police Cyber Crime Division. The experience demonstrated how computer science knowledge directly serves law enforcement and digital justice.</p>
+  </div>
+
+  <!-- LEARNINGS -->
+  <div class="card-wide">
+    <div class="section-label">What I Learned</div>
+    <ul class="learnings">
+      <li>The Windows operating system is an inadvertent but extraordinarily detailed diary — the registry, event logs, and file system metadata collectively record almost every meaningful user action.</li>
+      <li>Chain of custody is not a bureaucratic formality — it is the foundation that determines whether digital evidence has any value in a legal proceeding.</li>
+      <li>A forensic investigator must be methodical before being analytical: the temptation to jump to conclusions before fully documenting the scene is the most dangerous bias in this field.</li>
+      <li>Understanding how file systems work at a low level (MFT entries, inode allocation, slack space) is not just academic — it directly determines what evidence can be recovered after deletion.</li>
+      <li>Computer science and law are deeply intertwined in digital forensics — effective investigators must understand both the technical artefacts and the legal framework for their use.</li>
+    </ul>
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Fida P</div>
+  <p>B.Tech Computer Science · Kerala, India</p>
+
+  <p style="margin-top:10px;font-size:14px;">
+    📧 Email: <a href="mailto:fidhapattaratil@gmail.com" style="color:#e8a87c;">fidhapattaratil@gmail.com</a><br>
+    🔗 LinkedIn: <a href="https://linkedin.com/in/fida-pattarathil" style="color:#e8a87c;">linkedin.com/in/fida-pattarathil</a><br>
+    💻 GitHub: <a href="https://github.com/fida-p" style="color:#e8a87c;">github.com/fida-p</a>
+  </p>
+
+  <p style="margin-top:8px;font-size:13px;color:#6a6560;">
+    Figma · Android Studio · HTML / CSS · JavaScript · windows Forensics
+  </p>
+
+  <div class="footer-note">UI/UX Portfolio Case Studies</div>
+</footer>
+
+</body>
+</html>
