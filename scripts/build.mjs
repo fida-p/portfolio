@@ -33,6 +33,6 @@ const out=resolve(root,'site');
 await rm(out,{recursive:true,force:true});
 await mkdir(out,{recursive:true});
 await copyFile(resolve(root,'src/styles.css'),resolve(out,'styles.css'));
-await writeFile(resolve(out,'index.html'),layout(profile.name+' — Data, AI & Systems',profile.intro,'',home));
+await writeFile(resolve(out,'index.html'),layout(profile.name+' — '+profile.headline,profile.intro,'',home));
 for(const p of projects){const dir=resolve(out,'work',p.slug);await mkdir(dir,{recursive:true});await writeFile(resolve(dir,'index.html'),layout(p.title+' — '+profile.name,p.summary,'../../',detail(p)))}
 console.log('Built home + '+projects.length+' case studies.');
