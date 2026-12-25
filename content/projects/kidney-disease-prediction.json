@@ -1,0 +1,12 @@
+{
+  "slug":"kidney-disease-prediction","order":2,"title":"Chronic kidney disease classification","category":"HealthTech · Data science","kind":"Independent study","status":"Educational experiment","summary":"A small-data classification study focused on preprocessing, baseline comparison and interpreting model evaluation responsibly.",
+  "role":"Independent project; AI-assisted development and analysis.",
+  "problem":"Compare machine learning classifiers on a public chronic kidney disease dataset and examine whether their performance improves on a simple baseline.",
+  "work":["Used the public UCI chronic kidney disease dataset: 400 records, 24 inputs, with a 320/80 train/test split.","Compared eight model configurations using preprocessing pipelines for missing values, encoding and scaling, and stratified five-fold cross-validation.","Preserved model comparison outputs and prepared an educational Streamlit inference interface."],
+  "metrics":{"title":"Mean balanced accuracy · five-fold cross-validation","rows":[{"label":"Dummy baseline","value":"50.00%"},{"label":"Logistic regression","value":"99.33%"},{"label":"Support vector machine","value":"99.25%"},{"label":"Random forest","value":"98.92%"}],"note":"Reported repository results; small dataset, previously examined test partition and no independent external validation. These figures do not establish clinical performance."},
+  "evidence":[{"label":"Training pipeline","url":"https://github.com/fida-p/kidney-disease-prediction-system/blob/main/src/train.py"},{"label":"Model comparison results","url":"https://github.com/fida-p/kidney-disease-prediction-system/blob/main/reports/model_comparison.csv"},{"label":"Reported metrics","url":"https://github.com/fida-p/kidney-disease-prediction-system/blob/main/reports/verified_metrics.json"}],
+  "outcome":"Logistic regression had the highest reported mean balanced accuracy in the comparison. The experiment illustrates the value of simple models, a baseline and careful interpretation.",
+  "limitations":"This is an educational experiment, not a medical or diagnostic tool. The held-out partition was previously examined, and the dataset is small. No independent clinical validation or deployed clinical performance is claimed.",
+  "next":"Assess leakage and robustness, then evaluate on independent data before making generalization claims.",
+  "tags":["Python","Preprocessing","Classification","Cross-validation","Streamlit"]
+}

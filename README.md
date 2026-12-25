@@ -1,32 +1,27 @@
-# Fida P — Engineering Portfolio
+# Fida P. — Portfolio rebuild
 
-## Status
+A static, content-driven portfolio for data science, applied AI and a future direction in forward deployed engineering.
 
-This branch is a clean foundation for a new portfolio. The previous website remains preserved on `main` and in Git history.
+## Run locally
 
-No portfolio claims, résumé, case studies or final design have been added to this rebuild yet.
+Requires Node.js 20+; no package install needed.
 
-## Portfolio framework
+```sh
+npm run build
+npm test
+npm run preview
+```
 
-Every featured project should document:
+Open http://localhost:8080. The generated `site/` directory is the publishable output, and is committed here for review. The main branch remains unchanged.
 
-1. Problem and objective
-2. Implemented solution and personal contribution
-3. Architecture and engineering decisions
-4. Challenges and their resolution
-5. Testing or evaluation
-6. Outcomes and measurable evidence, where available
-7. Repository, demonstration and supporting documentation
-8. Limitations and next steps
+## Add or update work
 
-## Development principles
+1. Copy `templates/project.json` into `content/projects/`.
+2. Edit the content, include evidence links, and keep `draft: true` until reviewed.
+3. Set `draft: false` (or remove it) when ready to publish.
+4. Run build and tests; commit content and regenerated site together.
 
-- Use accurate, verifiable content; distinguish implemented features from planned work.
-- Prioritize genuine engineering evidence over decorative or generic case studies.
-- Keep the website accessible, responsive and maintainable.
-- Avoid unnecessary paid dependencies and services.
-- Review the rebuilt portfolio before replacing the published version.
+Use `content/profile.json` for the home page. The generator builds navigation and each case study automatically; slugs must be unique. No CMS, backend or external package required. See [requirements](docs/portfolio-requirements.md).
 
-## Next step
-
-Agree on professional positioning, project selection and content before choosing the final site architecture.
+## Release
+This development branch is for review. Publish the `site/` directory to an approved static host only after the content and design are approved. No deployment is configured by this commit.

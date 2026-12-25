@@ -1,0 +1,13 @@
+{
+  "name": "Fida P.",
+  "headline": "Data, AI & the systems behind them.",
+  "intro": "I'm a computer science student interested in turning messy information into useful, reliable solutions. I'm working toward forward deployed engineering, with a focus on data science, applied AI and automation.",
+  "education": "B.Tech Computer Science & Engineering · Class of 2027",
+  "github": "https://github.com/fida-p",
+  "interests": ["Data intelligence", "Applied AI", "Enterprise automation", "HealthTech", "Education technology"],
+  "approach": [
+    {"title":"Understand the problem","body":"Start with the people, the workflow and the decision a system needs to support."},
+    {"title":"Make the data trustworthy","body":"Inspect the inputs, establish a baseline and make assumptions and limitations explicit."},
+    {"title":"Test, interpret and improve","body":"Use evidence to explain what works, what doesn't and what should be tested next."}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "slug":"neural-nft-validator","order":4,"title":"Neural NFT Validator","category":"Computer vision · Interface integration","kind":"Team project","status":"Feature branch contribution","summary":"A frontend contribution that turns image similarity service responses into a usable upload and results workflow.",
+  "role":"Frontend interface contributor.",
+  "problem":"Image similarity results are useful only when a person can submit an image, understand the returned matches and recover from errors.",
+  "work":["Built an HTML, CSS and JavaScript upload interface with drag-and-drop, preview and file metadata.","Connected the interface to a multipart POST request and displayed the top five similarity scores returned by the service.","Added empty, error and retry states for the upload workflow."],
+  "evidence":[{"label":"My frontend commit","url":"https://github.com/Fid-glitch/NeuralNFTValidator/commit/3f27ea810737a300c4d597b2e64a49d1ba81c212"},{"label":"Team repository","url":"https://github.com/Fid-glitch/NeuralNFTValidator"}],
+  "outcome":"The contribution demonstrates an interface for translating backend image similarity responses into an understandable interaction.",
+  "limitations":"The linked contribution is on a feature branch and originally used a localhost service endpoint. Merge and deployment are unverified. The team’s computer vision model, embeddings and backend are not my claimed work.",
+  "next":"Verify integration with the team service and test error handling on realistic inputs.",
+  "tags":["HTML","CSS","JavaScript","API integration","UX"]
+}

@@ -1,0 +1,18 @@
+{
+  "slug":"new-project",
+  "order":10,
+  "draft":true,
+  "title":"Project title",
+  "category":"Domain · Discipline",
+  "kind":"Independent project",
+  "status":"In progress",
+  "summary":"What problem does this work address?",
+  "role":"My specific role, including AI assistance if relevant.",
+  "problem":"Describe the real workflow or decision.",
+  "work":["Describe a concrete contribution."],
+  "evidence":[{"label":"Source or supporting evidence","url":"https://github.com/"}],
+  "outcome":"Describe only observed or measured outcomes.",
+  "limitations":"What is not yet verified?",
+  "next":"What would be the next meaningful test?",
+  "tags":["Relevant skill"]
+}
