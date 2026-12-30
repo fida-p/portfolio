@@ -21,7 +21,7 @@ Open http://localhost:8080. The generated `site/` directory is the publishable o
 3. Set `draft: false` (or remove it) when ready to publish.
 4. Run build and tests; commit content and regenerated site together.
 
-Use `content/profile.json` for the home page. The generator builds navigation and each case study automatically; slugs must be unique. No CMS, backend or external package required. See [requirements](docs/portfolio-requirements.md).
+Use `content/profile.json` for the home page. The generator builds navigation and each case study automatically; slugs must be unique. No CMS, backend or external package required. See [requirements](docs/portfolio-requirements.md) and the [portfolio product blueprint](docs/portfolio-blueprint.md).
 
 ## Release
 This development branch is for review. Publish the `site/` directory to an approved static host only after the content and design are approved. No deployment is configured by this commit.
