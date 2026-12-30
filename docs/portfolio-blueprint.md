@@ -1,7 +1,7 @@
 # Fida P. — Portfolio product blueprint
 
-**Version:** 1.0 · 30 December 2026  
-**Status:** Proposed specification for owner review; development foundation exists  
+**Version:** 1.1 · 30 December 2026  
+**Status:** Design direction implemented on development branch; release pending owner review  
 **Repository:** fida-p/portfolio · portfolio-rebuild  
 **Professional title:** Software Developer — Data & Applied AI  
 **Long-term direction:** Forward Deployed Engineering, Data Science and Applied AI
@@ -22,9 +22,9 @@ Non-goals: a commercial SaaS platform, mandatory account system, blog for its ow
 
 ## 2. Current state and scope
 
-The development branch contains a dependency-free static generator, homepage, four generated case studies, responsive CSS, profile JSON, case-study templates and automated checks. Last verified before this documentation update: commit 800b802a1de83d63814a9001462ff2a26be03418. Main has been preserved. The new portfolio is not deployed. Browser layout verification was previously blocked by a missing executable. The local build and internal-link tests passed previously; rerun before release.
+The development branch contains a dependency-free static generator, monochrome homepage, three generated case studies, responsive CSS, profile JSON, project and additional-entry templates, and automated checks. Main is preserved. The new portfolio is not deployed. The build, draft exclusion, internal links and extension tests pass in the local environment. Actual desktop/mobile browser layout verification remains pending because the browser executable is unavailable.
 
-The public release is not approved yet. Recommended initial shortlist: AI behavior monitoring, chronic kidney disease classification and Neural NFT Validator. One existing personal planning/product entry needs explicit approval before appearing in the public release because preferences for application materials exclude that work. Do not silently assume that a resume exclusion applies to every audience; treat the release decision as pending. AURA is excluded. No unbuilt projects should appear as completed.
+The public release is not approved yet. Recommended initial shortlist: AI behavior monitoring, chronic kidney disease classification and Neural NFT Validator. One existing personal planning/product entry has been marked as a draft and omitted from generated public pages, pending explicit approval for any future inclusion. AURA is excluded. No unbuilt projects should appear as completed.
 
 ## 3. Information architecture
 
@@ -45,7 +45,7 @@ Navigation should be short: Work, About/Approach, Resume (after approval), Conta
 
 ## 4. Homepage and visual specification
 
-Recommended direction: engineering editorial + research. Use warm off-white, restrained forest green, dark ink, generous spacing, readable serif display headings and system sans-serif body text. Current implementation uses this palette. A dark mode, decorative motion and animations are optional, not prerequisites.
+Approved direction: original engineering editorial + research with monochrome black, white and neutral grey. Use alternating dark/light sections, strong system sans-serif headings, natural body copy and generous spacing. Figures depict actual contributions or reported results, not invented screenshots. Decorative animations are not required. See [design and content operations](design-and-content.md).
 
 Homepage order:
 1. Clear identity: name and Software Developer — Data & Applied AI. Brief student status and FDE direction.
@@ -108,14 +108,16 @@ Current implementation:
 - File paths:
   - content/profile.json — homepage identity, interests and approach.
   - content/projects/*.json — one file per project.
-  - templates/project.json — reusable draft.
+  - templates/project.json — reusable project draft.
+  - content/entries/*.json — additional approved records.
+  - templates/entry.json — reusable entry draft for experience, education, credentials, research, contributions, articles and demonstrations.
   - scripts/build.mjs — build and validation.
   - scripts/test.mjs — generated-page and local-link checks.
   - src/styles.css — single visual source.
   - site/ — generated output; never hand-edit.
   - docs/ — requirements and decisions.
 
-Required case study fields: slug (unique and URL-safe), order, title, category, kind, status, summary, role, problem, work[], evidence[] (label, HTTPS URL), outcome, limitations, next, tags[]. Optional: draft (true hides it) and metrics (title, rows[label/value], note). Drafts in a public repository may still be visible as source files; never put secrets or private work in draft JSON. A future research/credential collection can use a dedicated schema when there is sufficient content; the current system supports project case studies only. Plan data migration before extending the generator.
+Required case study fields: slug (unique and URL-safe), order, title, category, kind, status, summary, role, problem, work[], evidence[] (label, HTTPS URL), outcome, limitations, next, tags[]. Optional: draft (true hides it), metrics (title, rows[label/value], note), visual (flow with title, steps and note). Drafts in a public repository are still visible as source files; never put secrets or private work in draft JSON. Additional entries use a common schema (slug, collection, order, title, subtitle, date, summary, details, evidence), generating grouped sections and detail pages only when populated.
 
 Content operations: use stable slugs, review text against evidence, avoid naming unpublished collaborators without consent, keep timestamps factual, and make updates in source files. A static site serves generated HTML and CSS without a database or ongoing API costs. Hosting choice and any custom domain costs must be approved before deployment.
 

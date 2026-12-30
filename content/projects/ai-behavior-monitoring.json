@@ -1,11 +1,59 @@
 {
-  "slug":"ai-behavior-monitoring","order":1,"title":"AI behavior monitoring sandbox","category":"Applied AI · Infrastructure","kind":"Team project","status":"Merged contribution","summary":"Infrastructure and evaluation groundwork for observing agent behavior, collecting telemetry and comparing benchmark outcomes.",
-  "role":"Infrastructure and evaluation contributor (Member 4).",
-  "problem":"An agent safety experiment needs consistent logs, repeatable runs and a way to compare expected and observed behavior before its results can be trusted.",
-  "work":["Added container lifecycle and configuration utilities, structured logging with rotation, and SQLite persistence for activity, security and performance events.","Implemented benchmark input adapters for JSON, JSONL and CSV, evaluation metrics for accuracy, false positives and negatives, and latency.","Prepared baseline comparison and report exports in JSON, CSV and HTML."],
-  "evidence":[{"label":"My merged contribution · PR #3","url":"https://github.com/Fid-glitch/ai-behavior-monitoring-sandbox/pull/3"},{"label":"Infrastructure & evaluation source","url":"https://github.com/Fid-glitch/ai-behavior-monitoring-sandbox/tree/main/infra-eval"},{"label":"Evaluator implementation","url":"https://github.com/Fid-glitch/ai-behavior-monitoring-sandbox/blob/main/infra-eval/evaluation/evaluator.py"}],
-  "outcome":"The infrastructure and evaluation contribution was merged into the group repository. It provides a basis for repeatable evaluation and reporting, not evidence of validated agent safety.",
-  "limitations":"The evaluator has mock/dry-run behavior and the monitor includes placeholder functionality. Real-agent integration, deployment and measured safety performance have not been verified. The team’s classifiers and action gates are not my claimed contribution.",
-  "next":"Connect real agent events to the evaluation layer and verify outcomes against labeled scenarios.",
-  "tags":["Python","Docker","SQLite","Evaluation","Observability"]
+  "slug": "ai-behavior-monitoring",
+  "order": 1,
+  "title": "AI behavior monitoring sandbox",
+  "category": "Applied AI · Infrastructure",
+  "kind": "Team project",
+  "status": "Merged contribution",
+  "summary": "Infrastructure and evaluation groundwork for observing agent behavior, collecting telemetry and comparing benchmark outcomes.",
+  "role": "Infrastructure and evaluation contributor (Member 4).",
+  "problem": "An agent safety experiment needs consistent logs, repeatable runs and a way to compare expected and observed behavior before its results can be trusted.",
+  "work": [
+    "Added container lifecycle and configuration utilities, structured logging with rotation, and SQLite persistence for activity, security and performance events.",
+    "Implemented benchmark input adapters for JSON, JSONL and CSV, evaluation metrics for accuracy, false positives and negatives, and latency.",
+    "Prepared baseline comparison and report exports in JSON, CSV and HTML."
+  ],
+  "evidence": [
+    {
+      "label": "My merged contribution · PR #3",
+      "url": "https://github.com/Fid-glitch/ai-behavior-monitoring-sandbox/pull/3"
+    },
+    {
+      "label": "Infrastructure & evaluation source",
+      "url": "https://github.com/Fid-glitch/ai-behavior-monitoring-sandbox/tree/main/infra-eval"
+    },
+    {
+      "label": "Evaluator implementation",
+      "url": "https://github.com/Fid-glitch/ai-behavior-monitoring-sandbox/blob/main/infra-eval/evaluation/evaluator.py"
+    }
+  ],
+  "outcome": "The infrastructure and evaluation contribution was merged into the group repository. It provides a basis for repeatable evaluation and reporting, not evidence of validated agent safety.",
+  "limitations": "The evaluator has mock/dry-run behavior and the monitor includes placeholder functionality. Real-agent integration, deployment and measured safety performance have not been verified. The team’s classifiers and action gates are not my claimed contribution.",
+  "next": "Connect real agent events to the evaluation layer and verify outcomes against labeled scenarios.",
+  "tags": [
+    "Python",
+    "Docker",
+    "SQLite",
+    "Evaluation",
+    "Observability"
+  ],
+  "visual": {
+    "type": "flow",
+    "title": "Evaluation contribution",
+    "steps": [
+      {
+        "label": "Benchmark inputs",
+        "detail": "JSON · JSONL · CSV"
+      },
+      {
+        "label": "Evaluation",
+        "detail": "Expected vs. observed"
+      },
+      {
+        "label": "Reports",
+        "detail": "JSON · CSV · HTML"
+      }
+    ],
+    "note": "Contribution overview; real-agent integration is not yet verified."
+  }
 }

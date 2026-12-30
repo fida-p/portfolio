@@ -1,11 +1,41 @@
 {
-  "slug":"career-os","order":3,"title":"CareerOS","category":"Education & career technology","kind":"Independent product","status":"Release candidate · not deployed","summary":"An owner-focused career and learning workspace designed around structured planning, review and capacity rather than scattered notes.",
-  "role":"Product direction and AI-assisted implementation; implementation review is not independently verified.",
-  "problem":"Learning plans, projects and career goals can become disconnected. The product explores how a private workspace can connect planning with realistic capacity and progress.",
-  "work":["Defined product requirements and a TypeScript/React interface for organizing learning and career work.","Included Supabase authentication, row-level access policies, structured JSON import and database tests.","Prepared a release candidate with deterministic guidance and a documented verification plan."],
-  "evidence":[{"label":"Product source repository","url":"https://github.com/fida-p/career-os"},{"label":"Release candidate pull request","url":"https://github.com/fida-p/career-os/pull/2"},{"label":"Candidate release notes","url":"https://github.com/fida-p/career-os/blob/test/careeros-completion/docs/final-release.md"}],
-  "outcome":"A release candidate and test reports exist. The candidate documents 70 frontend tests and 455 database assertions across 12 suites; these counts were reported by the project, not independently rerun for this portfolio.",
-  "limitations":"The candidate is not represented as merged or in production. Guidance is deterministic, not a generative AI feature. No private account data or live deployment is exposed.",
-  "next":"Review the pending changes, rerun verification and evaluate the workflow with real usage.",
-  "tags":["React","TypeScript","Supabase","Product engineering","Testing"]
+  "slug": "career-os",
+  "order": 3,
+  "title": "CareerOS",
+  "category": "Education & career technology",
+  "kind": "Independent product",
+  "status": "Release candidate · not deployed",
+  "summary": "An owner-focused career and learning workspace designed around structured planning, review and capacity rather than scattered notes.",
+  "role": "Product direction and AI-assisted implementation; implementation review is not independently verified.",
+  "problem": "Learning plans, projects and career goals can become disconnected. The product explores how a private workspace can connect planning with realistic capacity and progress.",
+  "work": [
+    "Defined product requirements and a TypeScript/React interface for organizing learning and career work.",
+    "Included Supabase authentication, row-level access policies, structured JSON import and database tests.",
+    "Prepared a release candidate with deterministic guidance and a documented verification plan."
+  ],
+  "evidence": [
+    {
+      "label": "Product source repository",
+      "url": "https://github.com/fida-p/career-os"
+    },
+    {
+      "label": "Release candidate pull request",
+      "url": "https://github.com/fida-p/career-os/pull/2"
+    },
+    {
+      "label": "Candidate release notes",
+      "url": "https://github.com/fida-p/career-os/blob/test/careeros-completion/docs/final-release.md"
+    }
+  ],
+  "outcome": "A release candidate and test reports exist. The candidate documents 70 frontend tests and 455 database assertions across 12 suites; these counts were reported by the project, not independently rerun for this portfolio.",
+  "limitations": "The candidate is not represented as merged or in production. Guidance is deterministic, not a generative AI feature. No private account data or live deployment is exposed.",
+  "next": "Review the pending changes, rerun verification and evaluate the workflow with real usage.",
+  "tags": [
+    "React",
+    "TypeScript",
+    "Supabase",
+    "Product engineering",
+    "Testing"
+  ],
+  "draft": true
 }

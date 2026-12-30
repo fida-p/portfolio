@@ -12,7 +12,7 @@ Present a computer science student's evolving work toward forward deployed engin
 - Prioritize data interpretation, engineering judgment, automation and practical value over KPI decorations or unsubstantiated claims.
 
 ## Initial scope
-Home, work index on home, project case studies, approach, and GitHub contact. Four evidence-backed cases. No speculative projects, dated résumé, or unconfirmed experience. No services or paid dependencies.
+Home, work index on home, project case studies, approach, and GitHub contact. Three evidence-backed cases. No speculative projects, dated résumé, or unconfirmed experience. No services or paid dependencies.
 
 ## Future extension
-Publish additional case studies with new JSON files. Research, work samples, products and contribution types use the same evidence structure. Add other content collections only when real entries exist (e.g. credentials or articles), rather than empty navigation. Preview and validate before publishing. Keep the current live branch untouched until design and public content are approved.
+Publish additional case studies with new JSON files. Research, work samples, products and contribution types use the same evidence structure. Additional collections support credentials, experience, education, research, contributions, articles and demonstrations. Only approved entries generate pages and empty collections remain hidden. Preview and validate before publishing. Keep the current live branch untouched until design and public content are approved.

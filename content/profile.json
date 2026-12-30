@@ -1,13 +1,46 @@
 {
   "name": "Fida P.",
   "headline": "Software Developer — Data & Applied AI",
-  "intro": "I'm a computer science student developing software that turns data into useful solutions, with interests in data science, applied AI and intelligent automation. My long-term direction is forward deployed engineering: connecting real-world problems with practical technology.",
+  "intro": "I’m a computer science student interested in how data, software and AI can improve everyday systems. I enjoy making information usable, understanding how things work and testing ideas against evidence.",
   "education": "B.Tech Computer Science & Engineering · Class of 2027",
   "github": "https://github.com/fida-p",
-  "interests": ["Data intelligence", "Applied AI", "Enterprise automation", "HealthTech", "Education technology"],
+  "interests": [
+    "Data intelligence",
+    "Applied AI",
+    "Enterprise automation",
+    "HealthTech",
+    "Education technology"
+  ],
   "approach": [
-    {"title":"Understand the problem","body":"Start with the people, the workflow and the decision a system needs to support."},
-    {"title":"Make the data trustworthy","body":"Inspect the inputs, establish a baseline and make assumptions and limitations explicit."},
-    {"title":"Test, interpret and improve","body":"Use evidence to explain what works, what doesn't and what should be tested next."}
+    {
+      "title": "Understand the problem",
+      "body": "Start with the people, the workflow and the decision a system needs to support."
+    },
+    {
+      "title": "Make the data trustworthy",
+      "body": "Inspect the inputs, establish a baseline and make assumptions and limitations explicit."
+    },
+    {
+      "title": "Test, interpret and improve",
+      "body": "Use evidence to explain what works, what doesn't and what should be tested next."
+    }
+  ],
+  "about": "My interests sit between data science, software engineering and applied AI. I want to understand a problem before choosing a tool, and I’m working toward forward deployed engineering: connecting real-world workflows with practical technical solutions.",
+  "competencies": [
+    {
+      "title": "Data preparation & evaluation",
+      "description": "Preprocessing pipelines, baseline comparison and interpretation of classifier results.",
+      "project": "kidney-disease-prediction"
+    },
+    {
+      "title": "AI evaluation & observability",
+      "description": "Benchmark input adapters, structured logs, persistence and reporting.",
+      "project": "ai-behavior-monitoring"
+    },
+    {
+      "title": "Software integration",
+      "description": "Image upload workflows, API responses, interface state and error handling.",
+      "project": "neural-nft-validator"
+    }
   ]
 }

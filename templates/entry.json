@@ -1,0 +1,12 @@
+{
+  "slug": "example-entry",
+  "collection": "credential",
+  "draft": true,
+  "order": 10,
+  "title": "Credential or experience title",
+  "subtitle": "Issuer, organization or context",
+  "date": "Verified date or period",
+  "summary": "What is this and why is it relevant?",
+  "details": ["Describe only verified details."],
+  "evidence": [{"label": "Verification or source", "url": "https://example.com/"}]
+}
